@@ -48,12 +48,32 @@
     });
   }
 
+  /* 三端真实差异：不是只换 CSS，而是按设备层级裁剪可用面板。
+     pc  = 全部面板；tablet = 隐藏结构参数/设备效率/货物外观等次要卡；
+     phone = 再隐藏设备效率/换色，只保留建模/设备/路线/仿真/概览五类核心。 */
+  var CARD_LEVEL = {
+    pc: [],
+    tablet: ['cardDevice', 'cardVisual'],
+    phone: ['cardDevice', 'cardVisual', 'cardShuttle', 'cardStructure']
+  };
+  function applyCardLevel(m) {
+    var hide = CARD_LEVEL[m] || [];
+    Object.keys(CARD_LEVEL).forEach(function () {});
+    ['cardQuick', 'cardSim', 'cardCargo', 'cardShuttle', 'cardOverview',
+      'cardStructure', 'cardDevice', 'cardVisual', 'cardEquip', 'cardRoutes'].forEach(function (id) {
+      var el = D.getElementById(id);
+      if (!el) return;
+      el.dataset.tierHidden = hide.indexOf(id) >= 0 ? '1' : '0';
+    });
+  }
+
   function apply(m, silent) {
     mode = m;
     var root = D.documentElement;
     root.dataset.device = m;
     root.classList.remove('sheet-open');     /* 切模式后抽屉一律收起，重新开始 */
     syncSeg();
+    applyCardLevel(m);
     var tip = D.getElementById('viewportTip');
     if (tip && m !== 'pc') tip.innerHTML = TIP_TOUCH;
     if (!silent && WAP.ui && WAP.ui.toast) WAP.ui.toast('已切换到' + NAMES[m] + '模式');

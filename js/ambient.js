@@ -281,8 +281,8 @@
   function updateHUD(devices, dt, massCount) {
     var hud = global.document.getElementById('physHud');
     if (!hud) return;
-    var ph = !!cfg().physicsMode;
-    hud.hidden = !ph;                       // 关物理即隐藏
+    var ph = !!cfg().physicsMode && global.document.documentElement.dataset.physHudOff !== '1';
+    hud.hidden = !ph;                       // 关物理 / 用户关闭即隐藏
     if (!ph) return;
     var presetEl = global.document.getElementById('phPreset');
     if (presetEl) presetEl.textContent = cfg().simPreset === 'real' ? '真实 FWS-H150' : '演示快节奏';

@@ -1310,3 +1310,61 @@ html[data-device="phone"] .ph-mass{font-size:9px}
 .sel-mass{margin:7px 0;padding:7px 9px;border-radius:7px;background:rgba(72,176,224,.10);
   border:1px solid rgba(72,176,224,.22);color:#3a83ab;font-size:11px;font-weight:600;
   font-family:var(--mono);line-height:1.4}
+
+/* ===== 导出交付包（2026-11-26 新增，外挂不改动既有样式） ===== */
+.tbtn-export{background:#1565C0!important;border-color:#1565C0!important;color:#fff!important;font-size:12px;padding:7px 12px;white-space:nowrap}
+.tbtn-export:hover{background:#0D47A1!important}
+.modal-btn-primary{background:#1565C0;border-color:#1565C0;color:#fff}
+.modal-btn-primary:hover{background:#0D47A1}
+.modal-btn-primary:disabled{background:#9bb8d8;border-color:#9bb8d8;cursor:not-allowed}
+.exp-info{margin:0 20px 12px;padding:10px 12px;border-radius:9px;background:#eef4fb;border:1px solid #d7e6f7;color:#1565C0;font-size:12.5px;font-weight:600}
+html[data-device="phone"] .tbtn-export{font-size:11px;padding:6px 9px}
+
+/* ===== 设备框选（2026-11-26 新增） ===== */
+.marquee-box{position:absolute;z-index:14;border:2px dashed #ff9800;background:rgba(255,152,0,.08);pointer-events:none}
+.marquee-box[hidden]{display:none}
+.marquee-bar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ffb74d;border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.12);padding:7px 9px 7px 16px;font-size:13px;color:#e65100;white-space:nowrap}
+.marquee-bar[hidden]{display:none}
+.marquee-bar button{border:1px solid #e0e0e0;background:#f7f9fc;color:#37474f;border-radius:16px;padding:5px 12px;font-size:12px;cursor:pointer}
+.marquee-bar button:hover{background:#eceff4}
+.marquee-bar .marquee-del{background:#d9453d;border-color:#d9453d;color:#fff}
+.marquee-bar .marquee-del:hover{background:#c2362f}
+.orb-marquee svg rect,.orb-marquee svg path{stroke:#37474f;stroke-width:1.8;fill:none}
+.orb-marquee.is-on{background:#ff9800;border-color:#ff9800}
+.orb-marquee.is-on svg rect,.orb-marquee.is-on svg path{stroke:#fff}
+html[data-device="phone"] .marquee-bar{font-size:12px;bottom:14px;padding:6px 8px 6px 12px;gap:7px}
+html[data-device="phone"] .marquee-bar button{padding:7px 10px;font-size:12px}
+
+/* ===== 一键克隆整库（右下角，2026-11-26 新增） ===== */
+.clone-tools{position:absolute;right:18px;bottom:18px;z-index:14;display:flex;align-items:center;gap:8px}
+.clone-btn{border:1px solid #cfd8e3;background:#fff;color:#37474f;border-radius:20px;padding:8px 15px;font-size:13px;box-shadow:0 3px 12px rgba(20,40,70,.12);cursor:pointer;white-space:nowrap}
+.clone-btn:hover{background:#f3f7fc}
+.clone-btn.clone-primary{background:#1565C0;border-color:#1565C0;color:#fff;font-weight:600}
+.clone-btn.clone-primary:hover{background:#0D47A1}
+.clone-count{font-size:12px;color:#1565C0;background:#eef4fb;border:1px solid #d7e6f7;border-radius:12px;padding:4px 10px}
+.clone-count[hidden],.clone-btn[hidden]{display:none}
+html[data-device="phone"] .clone-tools{right:12px;bottom:12px;gap:6px}
+html[data-device="phone"] .clone-btn{padding:10px 13px;font-size:12px}
+html[data-device="phone"] .clone-tools .clone-btn:not(.clone-primary){display:none}
+
+/* ===== UI 体系优化：面板不遮挡 + 三端面板裁剪（2026-11-26） ===== */
+[data-tier-hidden="1"][hidden]{display:none!important}
+[data-tier-hidden="1"]:not([hidden]){display:none!important}
+/* 模型变换控制台：从画布浮层改为停靠在侧栏顶部区域，绝不遮挡模型 */
+.model-panel{position:static!important;width:100%!important;max-width:none!important;margin:0!important;
+  box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;
+  transform:none!important;opacity:1!important;pointer-events:auto!important}
+.model-panel[hidden]{display:none!important}
+/* 所有 dock 面板统一：在侧栏内平铺，不浮在画布上 */
+#sideDock .ctx-panel,#sideDock .dev-panel,#sideDock .sel-card{position:static!important;box-shadow:none!important;transform:none!important;opacity:1!important}
+/* 触屏端：手机隐藏非必要浮层 HUD，给模型让出空间 */
+html[data-device="phone"] .view-mini,html[data-device="phone"] .eq-hud,
+html[data-device="phone"] .rt-hud,html[data-device="phone"] .tf-hud{display:none!important}
+html[data-device="tablet"] .eq-hud,html[data-device="tablet"] .rt-hud{display:none!important}
+/* 手机端：克隆按钮与框选工具精简为图标+短文案 */
+html[data-device="phone"] .orbit-cap{font-size:9px}
+
+/* 物理 HUD 可关闭且本次会话不再自动弹出 */
+.ph-close{margin-left:auto;border:0;background:transparent;color:inherit;font-size:11px;line-height:1;cursor:pointer;padding:2px 4px;border-radius:4px;opacity:.75}
+.ph-close:hover{background:rgba(255,255,255,.12);opacity:1}
+html[data-phys-hud-off="1"] .phys-hud{display:none!important}

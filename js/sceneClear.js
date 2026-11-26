@@ -225,5 +225,5 @@
     SC.ready = true;
   }
 
-  WAP.sceneClear = { init: init, open: openClear, syncBulk: syncBulk };
+  WAP.sceneClear = { init: init, open: openClear, syncBulk: syncBulk, snapshot: snapshot };
 })(window);

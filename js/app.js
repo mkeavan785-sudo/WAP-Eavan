@@ -184,6 +184,10 @@
     WAP.pallets.init();      // 拆叠盘机托盘收集 / 拆分（最后包装 onTick，读取最终货物状态）
     if (WAP.ambient && WAP.ambient.init) WAP.ambient.init();        // 气氛组动画（纯视觉，只读设备/车辆状态）
     if (WAP.sceneClear && WAP.sceneClear.init) WAP.sceneClear.init(); // 清空场景 + 整库操作
+    if (WAP.export && WAP.export.init) WAP.export.init();              // 导出交付包（外挂，不触碰仿真状态机）
+    if (WAP.marquee && WAP.marquee.init) WAP.marquee.init();            // 设备框选 + 批量删除
+    if (WAP.cloneRack && WAP.cloneRack.init) WAP.cloneRack.init();      // 右下角一键克隆整库
+    if (WAP.panelPrefs && WAP.panelPrefs.init) WAP.panelPrefs.init();    // 面板可关闭且不再自动弹出
     var g = WAP.state.geom;
     WAP.scene.fit([g.len, g.top, g.tot]);
     bindKeys();

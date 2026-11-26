@@ -3565,6 +3565,13 @@
   WAP.equipment = {
     init: init, add: add, remove: remove, clearDevices: clearDevices,
     load: load, save: save,
+    /* 框选支持：批量删除（逐个走既有 remove，保持提升机/路线/账本同步） */
+    removeMany: function (ids) {
+      var n = 0;
+      (ids || []).forEach(function (id) { try { if (remove(id) !== false) n++; } catch (e) {} });
+      try { if (WAP.ui && WAP.ui.toast) WAP.ui.toast('已删除 ' + n + ' 台设备'); } catch (e) {}
+      return n;
+    },
     select: select, selectLift: selectLift,
     deselect: deselect, edit: edit, focus: focus, rotate: rotate, stepLevel: stepLevel,
     placeOnCell: placeOnCell, onRebuild: onRebuild,

@@ -22,6 +22,7 @@
     onEquipDown: null, onEquipMove: null,
     onRouteDown: null, onRouteMove: null,
     onTransformDown: null, onTransformMove: null, onTransformFrame: null,
+    onMarqueeDown: null, onMarqueeMove: null, onMarqueeUp: null, marquee: false,
     frames: 0, fps: 0, fpsAt: 0, _raf: 0
   };
 
@@ -221,6 +222,10 @@
         el.style.cursor = 'grabbing';
         return;
       }
+      /* 框选设备：Shift + 左键，或工具栏「框选」模式下的左键。优先于相机与设备拖拽。 */
+      if (e.button === 0 && (e.shiftKey || S.marquee) && S.onMarqueeDown && S.onMarqueeDown(e)) {
+        S.pointers[e.pointerId].biz = true; return;
+      }
       /* 输送线路线设计：采点状态优先于一切（不改动其它模式的既有交互） */
       if (e.button === 0 && S.onRouteDown && S.onRouteDown(e)) { S.pointers[e.pointerId].biz = true; return; }
       /* 模型变换模式：左键一律由 transform 接管（Gizmo 或自由拖拽） */
@@ -258,6 +263,7 @@
         }
         return;   /* 双指期间不触发业务悬停与单指相机 */
       }
+      if (S.onMarqueeMove && S.onMarqueeMove(e)) return;
       if (!S.drag && S.onRouteMove && S.onRouteMove(e)) return;
       if (!S.drag && S.onEquipMove && S.onEquipMove(e)) return;
       if (!S.drag && S.onTransformMove && S.onTransformMove(e)) return;
@@ -292,6 +298,7 @@
       var rec = S.pointers[e.pointerId];
       delete S.pointers[e.pointerId];
       try { el.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      if (S.onMarqueeUp && S.onMarqueeUp(e)) return;
       if (S.pinch) {
         if (e.pointerId === S.pinch.a || e.pointerId === S.pinch.b) {
           S.pinch = null;
